@@ -85,9 +85,10 @@ body{font-family:var(--font);color:var(--ink);overflow:hidden;display:flex;align
 #topstrip{display:none}
 :root.hs #topstrip{display:block;position:absolute;z-index:45;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--barc,#3A35C8);pointer-events:none}
 :root.hs :is(.mo,.rc)::before{content:'';position:absolute;z-index:5;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 18px);background:linear-gradient(rgba(10,10,38,.42),transparent);pointer-events:none}
-/* its 100% leaves out the strip behind the clock until the phone has been turned once (iOS 26.5), so the page ended too early; 100vh is the whole
-   screen. The pink is what the launch screen's sky ends in. */
-@supports (-webkit-touch-callout:none){@media (display-mode:standalone),(display-mode:fullscreen){html,body{height:100vh} :root[data-theme] body{background:#C65BC4}}}
+/* its 100% leaves out the strip behind the clock until the phone has been turned once (iOS 26.5), so the page ended too early: what is missing up
+   to 100vh goes on top, at most the height of that strip. A copy added before v8.2 has no strip, and gets nothing. The pink is what the launch
+   screen's sky ends in. */
+@supports (-webkit-touch-callout:none){@media (display-mode:standalone),(display-mode:fullscreen){html{height:calc(100% + min(env(safe-area-inset-top,0px),max(0px,100vh - 100%)))} :root[data-theme] body{background:#C65BC4}}}
 button{font:inherit;color:inherit}
 svg{display:block}
 #backdrop{position:fixed;inset:0;z-index:0;pointer-events:none;
