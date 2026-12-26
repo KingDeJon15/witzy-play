@@ -286,10 +286,14 @@ textarea.field{display:block;width:100%;min-height:104px;padding:14px 16px;borde
 .ob-sky .brandrow{position:absolute;left:0;right:0;top:calc(78px + var(--sat));justify-content:center;--wm1:#fff;--wm2:#fff;--wm3:#fff}
 .ob-land{position:absolute;left:0;right:0;bottom:0;width:100%;height:110px}
 .ob-sky .m{position:absolute;left:50%;bottom:26px;margin-left:-84px}
-/* the first screen always shows its buttons: on a short phone, or under a browser's bars, the sky gives way and the mascot steps back */
-.ob.first .ob-sky{flex:100 1 0;height:auto;min-height:200px;max-height:470px}
-@media (max-height:680px){.ob.first .ob-sky .m{bottom:14px;transform:scale(.74);transform-origin:50% 100%}}
-@media (max-height:600px){.ob.first .ob-sky .m{transform:scale(.6)} .ob.first .ob-dots{min-height:26px;margin-bottom:6px} .ob.first h1{font-size:29px!important;margin-top:14px}}
+/* the first screen always shows its buttons: on a short phone, under a browser's bars, or in a language with longer words the sky gives way,
+   and the mascot shrinks with it so it never stands in the name */
+.ob.first .ob-sky{flex:100 1 0;height:auto;min-height:150px;max-height:470px;container-type:size}
+@container (max-height:330px){.ob-sky .m{bottom:14px;transform:scale(.74);transform-origin:50% 100%}}
+@container (max-height:264px){.ob-sky .m{transform:scale(.58)}}
+@container (max-height:216px){.ob-sky .m{bottom:8px;transform:scale(.42)} .ob-sky .brandrow{top:calc(64px + var(--sat))}}
+@supports not (container-type:size){@media (max-height:680px){.ob.first .ob-sky .m{bottom:14px;transform:scale(.6);transform-origin:50% 100%}}}   /* browsers from before 2023 */
+@media (max-height:600px){.ob.first .ob-dots{min-height:26px;margin-bottom:6px} .ob.first h1{font-size:29px!important;margin-top:12px} .ob.first .body{margin-top:8px} .ob.first .spacer{min-height:12px}}
 .ob.first .ob-dots{position:relative;z-index:2}
 .ob.first .ob-dots i{background:rgba(255,255,255,.4)}.ob.first .ob-dots i.on{background:#fff}
 .ob-m{position:absolute;right:0;top:2px}
